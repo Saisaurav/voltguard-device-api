@@ -1,0 +1,7 @@
+// Replace the existing `match /deviceRegistry/{serial} { ... }` block in firestore.rules with this.
+// The registry, its credentials and its events are written only by the Device API (Admin SDK).
+// The existing users/{uid}/devices create rule keeps working: get() inside rules ignores read rules.
+    match /deviceRegistry/{serial} {
+      allow read, write: if false;
+      match /{sub=**} { allow read, write: if false; }
+    }
